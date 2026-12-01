@@ -1,0 +1,73 @@
+@import "fonts/montserrat.css";
+@import "fonts/stratum2.css";
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  /* HUD is a full-screen overlay; prevent scrollbars when elements animate outside viewport */
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', 'Stratum2', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/*
+  Temporary dev background to help HUD layout/positioning.
+  Enabled by adding `hud-dev-bg` class to <body>.
+  Remove later when no longer needed.
+*/
+body.hud-dev-bg {
+  /*background-color: #000;*/
+  /*background-image: url('./asset/bg.png');*/
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+@font-face {
+  font-family: 'Louis George Cafe';
+  src: local('Louis George Cafe'), url('./fonts/Louis George Cafe.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Rounded_Elegance';
+  src: local('Rounded_Elegance'), url('./fonts/Rounded_Elegance.ttf') format('truetype');
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.layout {
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 1s;
+  perspective: 500px;
+}
+
+/* Independent fade layers inside the HUD (game overlay vs draft overlay) */
+.layout-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 0.7s;
+}
+
+.layout-layer.hide {
+  opacity: 0;
+}
+
+.layout.hide {
+  opacity: 0;
+}

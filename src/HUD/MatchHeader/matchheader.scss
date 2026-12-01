@@ -1,0 +1,205 @@
+// Shared geometry: logos | left team | free center | right team | logos.
+$header-width: 1390px;
+$logo-width: 64px;
+$name-height: 30px;
+$nick-height: 20px;
+$nick-padding: 6px;
+// Total height of the header when both rows (names + nicknames) are present.
+$header-total-height: $name-height + $nick-height;
+
+.matchheader {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: $header-width;
+  max-width: calc(100% - 32px);
+  font-family: "Montserrat", sans-serif;
+  color: #fff;
+  pointer-events: none;
+}
+
+// Without configured players there is only one row, so stretch the name plate
+// and the logo to the full header height and center their contents vertically.
+.matchheader--noPlayers .matchheader__barRow {
+  height: $header-total-height;
+  align-items: center;
+}
+
+.matchheader--noPlayers .matchheader__teamName {
+  display: flex;
+  align-items: center;
+  height: $header-total-height;
+  line-height: 1.1;
+  white-space: normal;
+}
+
+.matchheader--noPlayers .matchheader__side--left .matchheader__teamName {
+  justify-content: flex-start;
+}
+
+.matchheader--noPlayers .matchheader__side--right .matchheader__teamName {
+  justify-content: flex-end;
+}
+
+.matchheader--noPlayers .matchheader__center {
+  height: $header-total-height;
+}
+
+.matchheader__barRow,
+.matchheader__players {
+  display: grid;
+  grid-template-columns: $logo-width minmax(0, 1fr) var(--bo-gap) minmax(0, 1fr) $logo-width;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.matchheader__barRow > .matchheader__side--left,
+.matchheader__playersTeam--left {
+  grid-column: 2;
+}
+
+.matchheader__barRow > .matchheader__side--right,
+.matchheader__playersTeam--right {
+  grid-column: 4;
+}
+
+.matchheader__side {
+  min-width: 0;
+}
+
+.matchheader__teamName {
+  box-sizing: border-box;
+  height: $name-height;
+  padding: 0 8px;
+  font-size: 22px;
+  line-height: $name-height;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--sub-panel-color);
+}
+
+.matchheader__side--left .matchheader__teamName {
+  text-align: left;
+  border-top: 2px solid var(--left-team-color);
+}
+
+.matchheader__side--right .matchheader__teamName {
+  text-align: right;
+  border-top: 2px solid var(--right-team-color);
+}
+
+// Logos are outside the name/nickname columns, spanning both header rows.
+.matchheader__logo {
+  position: absolute;
+  top: 0;
+  width: $logo-width;
+  height: $name-height + $nick-height;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sub-panel-color);
+}
+
+// When the players block is hidden the logo box covers the whole header height.
+.matchheader--noPlayers .matchheader__logo {
+  height: $header-total-height;
+}
+
+.matchheader__side--left .matchheader__logo { left: 0; }
+.matchheader__side--right .matchheader__logo { right: 0; }
+
+.matchheader__logo img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+}
+
+.matchheader__bar {
+  display: none;
+}
+
+.matchheader__center {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: $name-height;
+  background: var(--sub-panel-color);
+}
+
+.matchheader__matchType {
+  flex: 1;
+  text-align: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.matchheader__winsBoxContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  padding: 0 8px;
+}
+
+.matchheader__winsBox {
+  width: 7px;
+  min-height: 0;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.matchheader__winsBox--left.matchheader__winsBox--win {
+  background: var(--left-team-color);
+}
+
+.matchheader__winsBox--right.matchheader__winsBox--win {
+  background: var(--right-team-color);
+}
+
+// Transparent central column: no background beneath BO.
+.matchheader__playersTeam {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  min-width: 0;
+  background: var(--sub-panel-color);
+}
+
+.matchheader__playerSlot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: $nick-height;
+  padding: 0 $nick-padding;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.matchheader__playerNick,
+.matchheader__playerNickMeasure {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.matchheader__playerNick {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.matchheader__playerNickMeasure {
+  position: absolute;
+  width: max-content;
+  max-width: none;
+  visibility: hidden;
+  pointer-events: none;
+}

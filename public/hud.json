@@ -1,0 +1,13 @@
+{
+  "name": "Deadlock Default SHUD",
+  "version": "1.0.2",
+  "author": "fyflo",
+  "game": "Deadlock",
+  "legacy": false,
+  "radar": false,
+  "killfeed": false,
+  "boltobserv": {
+    "css": true,
+    "maps": true
+  }
+}

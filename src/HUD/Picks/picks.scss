@@ -1,0 +1,253 @@
+.deadlock-draft {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  color: #fff;
+}
+
+/* Picks uses a simpler dark style (no avatar blocks inside picks). */
+
+.deadlock-draft__teamNames {
+  width: 1390px;
+  margin: 0 auto 8px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+  box-sizing: border-box;
+}
+
+.deadlock-draft__teamNameTop {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+  max-width: 520px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.deadlock-draft__teamNameTop--left {
+  text-align: left;
+}
+
+.deadlock-draft__teamNameTop--right {
+  text-align: right;
+}
+
+.deadlock-draft__container {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.deadlock-draft__team {
+  display: flex;
+}
+
+.deadlock-draft__slots {
+  display: flex;
+  gap: 3px;
+}
+
+.deadlock-draft__slots--left {
+  flex-direction: row;
+}
+
+.deadlock-draft__slots--right {
+  flex-direction: row;
+}
+
+.deadlock-draft__center {
+  width: 139px;
+  height: 145px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.deadlock-draft__picksIndicator {
+  display: flex;
+  flex: 1;
+  background-color: rgba(0, 0, 0, 0.9);
+  justify-content: space-between;
+}
+
+.deadlock-draft__center {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.deadlock-draft__sidePick {
+  flex: 1;
+  max-width: 45px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Placeholder shown only when a team has no real logo in the draft. */
+.deadlock-draft__sidePickPlaceholder {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.65;
+}
+
+.deadlock-draft__sidePickPlaceholder--left {
+  background-image: url("../../asset/left_team.png");
+}
+
+.deadlock-draft__sidePickPlaceholder--right {
+  background-image: url("../../asset/right_team.png");
+}
+
+.deadlock-draft__teamLogo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.deadlock-draft__seriesScore {
+  margin-top: 6px;
+  height: 22px;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.deadlock-draft__seriesScoreLeft {
+  color: var(--draft-left-color, #ac8841);
+}
+
+.deadlock-draft__seriesScoreSep {
+  padding: 0 8px;
+  opacity: 0.8;
+}
+
+.deadlock-draft__seriesScoreRight {
+  color: var(--draft-right-color, #4359ac);
+}
+
+/* Slot / card / status (old dark picks look) */
+.deadlock-draft__slot {
+  width: 123px;
+  height: 145px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.deadlock-draft__card {
+  flex: 1;
+  background-color: rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  width: 100%;
+}
+
+.deadlock-draft__cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.95;
+}
+
+.deadlock-draft__cardFallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02)
+  );
+}
+
+.deadlock-draft__status {
+  width: 100%;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.deadlock-draft__slot--left .deadlock-draft__status {
+  background-color: var(--draft-left-color, #ac8841);
+}
+
+.deadlock-draft__slot--right .deadlock-draft__status {
+  background-color: var(--draft-right-color, #4359ac);
+}
+
+.deadlock-draft__slot.is-empty .deadlock-draft__status {
+  height: 7px;
+  font-size: 0;
+  padding: 0;
+}
+
+/* Bans: 2 per team, centered between the team names. */
+.deadlock-draft__bans {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex: 1;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.deadlock-draft__bansGroup {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.deadlock-draft__ban {
+  width: 48px;
+  height: 58px;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-sizing: border-box;
+}
+
+.deadlock-draft__ban .deadlock-draft__cardImg {
+  /* Bans are visually muted to separate them from active picks. */
+  filter: grayscale(1) brightness(0.7);
+  opacity: 0.9;
+}
+
+.deadlock-draft__ban--left {
+  box-shadow: inset 3px 0 0 0 var(--draft-left-color, #ac8841);
+}
+
+.deadlock-draft__ban--right {
+  box-shadow: inset -3px 0 0 0 var(--draft-right-color, #4359ac);
+}
+
+.deadlock-draft__ban.is-empty {
+  opacity: 0.25;
+}
+
